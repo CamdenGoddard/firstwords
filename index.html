@@ -43,40 +43,10 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  .topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    height: 56px;
-    padding: 0 24px;
-    border-bottom: 1px solid var(--line);
-  }
 
-  .brand { font-weight: 600; font-size: 1rem; letter-spacing: -0.005em; }
 
-  .progress {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 0.875rem;
-    color: var(--muted);
-  }
 
-  .progress-track {
-    width: 120px;
-    height: 4px;
-    background: var(--surface);
-    border-radius: 2px;
-    overflow: hidden;
-  }
 
-  .progress-fill {
-    height: 100%;
-    width: 0%;
-    background: var(--ink);
-    transition: width 0.3s ease;
-  }
 
   .shell {
     max-width: 640px;
@@ -303,28 +273,17 @@
   .hidden { display: none !important; }
 
   @media (max-width: 640px) {
-    .topbar { padding: 0 16px; }
     .shell { padding: 32px 16px 72px; }
-    .progress-track { width: 72px; }
     h1 { font-size: 1.5rem; }
     .question-text { font-size: 1.1875rem; }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .spinner { animation-duration: 2s; }
-    .progress-fill { transition: none; }
   }
 </style>
 </head>
 <body>
-
-<header class="topbar">
-  <div class="brand">Firstwords</div>
-  <div class="progress" id="confidenceWrap">
-    <span id="progressLabel">Not started</span>
-    <div class="progress-track"><div class="progress-fill" id="confidenceFill"></div></div>
-  </div>
-</header>
 
 <main class="shell">
 
@@ -423,8 +382,6 @@
   const loadingArea = document.getElementById('loadingArea');
   const loadingText = document.getElementById('loadingText');
   const feedbackArea = document.getElementById('feedbackArea');
-  const confidenceFill = document.getElementById('confidenceFill');
-  const progressLabel = document.getElementById('progressLabel');
   const restartBtn = document.getElementById('restartBtn');
 
 
@@ -526,7 +483,6 @@
     }
 
     loadingArea.classList.add('hidden');
-    updateConfidenceMeter();
   }
 
   function renderFeedback(fb) {
@@ -567,12 +523,6 @@
     }
   }
 
-  function updateConfidenceMeter() {
-    const pct = Math.round((state.scores.length / TOTAL_QUESTIONS) * 100);
-    confidenceFill.style.width = pct + '%';
-    progressLabel.textContent = `${state.scores.length} of ${TOTAL_QUESTIONS} answered`;
-  }
-
   function showComplete() {
     practiceScreen.classList.add('hidden');
     completeScreen.classList.remove('hidden');
@@ -581,8 +531,6 @@
   restartBtn.addEventListener('click', () => {
     completeScreen.classList.add('hidden');
     setupScreen.classList.remove('hidden');
-    confidenceFill.style.width = '0%';
-    progressLabel.textContent = 'Not started';
     answerInput.value = '';
     roleInput.value = '';
     bgInput.value = '';
