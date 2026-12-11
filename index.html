@@ -140,29 +140,8 @@
 
   textarea { min-height: 96px; line-height: 1.55; }
 
-  .suggestions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-    margin-top: 10px;
-    font-size: 0.875rem;
-    color: var(--muted);
-  }
 
-  .role-chip {
-    font: inherit;
-    font-size: 0.875rem;
-    padding: 3px 10px;
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    background: var(--bg);
-    color: var(--ink-2);
-    cursor: pointer;
-  }
 
-  .role-chip:hover { background: var(--surface); color: var(--ink); }
-  .role-chip.active { background: var(--ink); border-color: var(--ink); color: #fff; }
 
   .btn-primary {
     font: inherit;
@@ -359,14 +338,12 @@
     <div class="field">
       <label class="field-label" for="roleInput">Role</label>
       <input type="text" id="roleInput" placeholder="Software Engineering Intern" />
-      <div class="suggestions">
-      </div>
     </div>
 
     <div class="field">
       <label class="field-label" for="bgInput">About you <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
       <div class="field-hint">A few lines from your resume make the questions more specific to you.</div>
-      <textarea id="bgInput" placeholder="CS sophomore. Built a web app with a serverless backend. NCAA Division 1 Athlete."></textarea>
+      <textarea id="bgInput" placeholder="Junior studying marketing. Ran social media for a campus club and worked retail for two years."></textarea>
     </div>
 
     <button class="btn-primary" id="startBtn">Start practice</button>
@@ -450,18 +427,11 @@
   const progressLabel = document.getElementById('progressLabel');
   const restartBtn = document.getElementById('restartBtn');
 
-  document.querySelectorAll('.role-chip').forEach(chip => {
-    chip.addEventListener('click', () => {
-      document.querySelectorAll('.role-chip').forEach(c => c.classList.remove('active'));
-      chip.classList.add('active');
-      roleInput.value = chip.dataset.role;
-    });
-  });
 
   startBtn.addEventListener('click', async () => {
     const role = roleInput.value.trim();
     if (!role) {
-      roleInput.style.borderColor = 'var(--rose)';
+      roleInput.style.borderColor = 'var(--weak)';
       roleInput.focus();
       return;
     }
@@ -515,7 +485,7 @@
   submitBtn.addEventListener('click', async () => {
     const answer = answerInput.value.trim();
     if (!answer) {
-      answerInput.style.borderColor = 'var(--rose)';
+      answerInput.style.borderColor = 'var(--weak)';
       answerInput.focus();
       return;
     }
@@ -544,8 +514,8 @@
       renderFeedback({
         grade: "okay",
         headline: limited
-          ? "You're practicing fast! Take a short break — feedback will be back in a couple of minutes."
-          : "Couldn't reach the feedback engine right now — here's a placeholder so you can keep going.",
+          ? "You've hit the practice limit for now. Feedback will be back in a couple of minutes."
+          : "Feedback isn't available right now, so this is a placeholder. You can keep going.",
         whats_working: "Your answer was saved on this screen, so you can copy it before moving on.",
         whats_missing: "Real feedback will reference specifics from what you actually wrote.",
         try_this: limited
@@ -616,7 +586,6 @@
     answerInput.value = '';
     roleInput.value = '';
     bgInput.value = '';
-    document.querySelectorAll('.role-chip').forEach(c => c.classList.remove('active'));
     roleInput.focus();
     state = { role: "", background: "", questions: [], currentIndex: 0, scores: [] };
   });

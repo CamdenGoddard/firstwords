@@ -33,7 +33,7 @@ function feedbackPrompt(role, question, answer) {
 Question asked: "${question}"
 Their answer: "${answer}"
 
-Give feedback using the STAR method as your lens (Situation, Task, Action, Result), but don't lecture about STAR by name unless useful. Be specific and concrete — reference their actual words, not generic advice. Be encouraging but honest; don't inflate a weak answer.
+Give feedback using the STAR method as your lens (Situation, Task, Action, Result), but don't lecture about STAR by name unless useful. Be specific and concrete: reference their actual words, not generic advice. Be encouraging but honest; don't inflate a weak answer. Write in plain, conversational sentences, the way a real coach would talk, and don't use em dashes.
 
 Respond ONLY with a JSON object in this exact shape:
 {
